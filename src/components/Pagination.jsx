@@ -18,7 +18,7 @@ function Pagination() {
     );
 
     return (
-        <div>
+        <div> 
             <h2>Product List</h2>
 
             {currentProducts.map((product, index) => (
