@@ -12,8 +12,20 @@ function DebounceSearch() {
             setDebouncedSearch(search);
         }, 1000)
 
-    },)
+        return () => clearTimeout(timer);
+    }, [search]);
 
+    return (
+        <div>
+            <input
+                type="text"
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+                placeholder="Search..."
+            />
+            <p>Debounced Search: {debouncedSearch}</p>
+        </div>
+    );
 }
 
 export default DebounceSearch
