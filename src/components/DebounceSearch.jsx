@@ -1,31 +1,37 @@
-import { useState, useEffect } from "react"
+import { useState, useEffect } from "react";
 
 function DebounceSearch() {
-    const [search, setSearch] = useState("");
-    const [debouncedSearch, setDebouncedSearch] = useState("");
+  const [search, setSearch] = useState("");
+  const [debouncedSearch, setDebouncedSearch] = useState("");
 
-    //wait until the user stops typing for 1 second and then
-    // update the debouncedSearch state
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setDebouncedSearch(search);
+    }, 500);
 
-    useEffect(() => {
-        const timer = setTimeout(() => {
-            setDebouncedSearch(search);
-        }, 1000)
+    return () => clearTimeout(timer);
+  }, [search]);
 
-        return () => clearTimeout(timer);
-    }, [search]); 
+  useEffect(() => {
+    if (debouncedSearch.trim() === "") {
+      return;
+    }
 
-    return (
-        <div>
-            <input
-                type="text"
-                value={search}
-                onChange={(e) => setSearch(e.target.value)}
-                placeholder="Search..."
-            />
-            <p>Debounced Search: {debouncedSearch}</p>
-        </div>
-    );
+    console.log("API search", debouncedSearch);
+  }, [debouncedSearch]);
+
+  return (
+    <>
+      <h2>Search Products</h2>
+      <input
+        type="text"
+        placeholder="Search Products..."
+        value={search}
+        onChange={(e) => setSearch(e.target.value)}
+      />
+      <p>Searching: {debouncedSearch}</p>
+    </>
+  );
 }
 
-export default DebounceSearch
+export default DebounceSearch;
