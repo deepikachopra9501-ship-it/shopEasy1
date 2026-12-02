@@ -13,7 +13,7 @@ function DebounceSearch() {
         }, 1000)
 
         return () => clearTimeout(timer);
-    }, [search]);
+    }, [search]); 
 
     return (
         <div>
